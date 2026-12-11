@@ -12,8 +12,9 @@ HP tidak bisa membuka folder dari laptop begitu saja; situsnya harus "disajikan"
 2. **Hosting gratis:** hasilnya link yang bisa dibuka siapa saja, di mana saja (lihat di bawah).
 
 ## Deploy gratis
-- **Netlify (disarankan):** buka app.netlify.com/drop lalu seret seluruh folder ini. Tanpa akun, situs hanya sementara; daftar akun gratis dan klaim situsnya agar permanen. Paket gratis Netlify mengizinkan penggunaan komersial.
-- **GitHub Pages:** gratis untuk repositori publik (Settings > Pages > Deploy from a branch, main, folder root). Aturan GitHub melarang Pages dipakai untuk menjalankan bisnis online atau situs yang terutama untuk transaksi. Situs informasi seperti ini kemungkinan tidak melanggar, tetapi baca aturannya dulu.
+- **Cloudflare Pages (disarankan):** hubungkan repositori GitHub ini, pilih branch `main`, biarkan build command kosong, dan gunakan `.` sebagai build output directory. Setiap push ke `main` akan deploy otomatis. Situs aktif: https://yolan-makeup-hairdo.pages.dev/
+- **Netlify:** bisa deploy dengan menyeret folder ke app.netlify.com/drop. Paket gratis mengizinkan penggunaan komersial, tetapi menampilkan badge Netlify.
+- **GitHub Pages:** dapat menerbitkan situs statis dari repositori publik, tetapi ketentuannya membatasi penggunaan untuk situs bisnis. Tinjau ketentuannya sebelum memilih hosting ini.
 - **Vercel:** paket gratis (Hobby) hanya untuk penggunaan pribadi non-komersial, jadi kurang cocok untuk situs bisnis kecuali memakai paket berbayar.
 
 ## Mengubah isi
@@ -30,7 +31,7 @@ HP tidak bisa membuka folder dari laptop begitu saja; situsnya harus "disajikan"
 | `[HARGA PAKET]` (5 paket) | `prices` |
 | `[KETENTUAN PEMBAYARAN / DP]` | `steps` (langkah 4) |
 | `[AREA LAYANAN DAN KETENTUAN DATANG KE LOKASI]`, `[KETENTUAN WAKTU PEMESANAN]`, `[KETENTUAN TRIAL MAKEUP]`, `[KETENTUAN DP DAN JADWAL ULANG]` | `faq` |
-| `[DOMAIN-ANDA]` pada `og:image` | `index.html` (bagian `<head>`). Isi dengan alamat situs setelah deploy agar preview link di WhatsApp/Instagram muncul. |
+| `[DOMAIN-ANDA]` pada `og:image` | `index.html` (bagian `<head>`). Ganti dengan alamat situs setelah deploy agar preview link di WhatsApp/Instagram muncul. |
 
 Setelah deploy, tambahkan juga `url`, `address`, `openingHours` pada schema LocalBusiness di `index.html` bila datanya sudah ada.
 
