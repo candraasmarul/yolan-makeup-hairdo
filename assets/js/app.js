@@ -24,7 +24,9 @@
   $("#facts").innerHTML = facts.filter(f => keep(f[1])).map(f => `<li><b>${f[0]}</b>${f[1][0] === "<" ? f[1] : esc(f[1])}</li>`).join("");
 
   // Tentang
-  keep(S.about) ? ($("#story").textContent = S.about) : $("#story").remove();
+  keep(S.about.tagline, ...S.about.paragraphs)
+    ? ($("#story").innerHTML = `<h3 class="about-tagline">${esc(S.about.tagline)}</h3>${S.about.paragraphs.map(p => `<p>${esc(p)}</p>`).join("")}`)
+    : $("#story").remove();
 
   // Layanan
   $("#svc").innerHTML = S.services.map(s => `<li><img src="${IMG}${s.photo}-640.webp" alt="" width="88" height="110" loading="lazy" decoding="async"><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><button type="button" class="link" data-go="${s.cat}">Lihat contoh</button></div></li>`).join("");
@@ -49,7 +51,8 @@
 
   // Cara pesan, harga, FAQ, kontak
   $("#steps").innerHTML = S.steps.filter(s => keep(s.d)).map(s => `<li><div><b>${esc(s.t)}</b><span>${esc(s.d)}</span></div></li>`).join("");
-  $("#prices").innerHTML = S.prices.filter(p => keep(p.price)).map(p => `<li><h3>${esc(p.name)}</h3><p class="amt">${esc(p.price)}</p></li>`).join("");
+  $("#prices").innerHTML = S.priceGroups.map((g, i) => `<div class="price-group"><h3 id="price-group-${i}">${esc(g.title)}</h3><ul class="prices" aria-labelledby="price-group-${i}">${g.items.map(p => `<li><h4>${esc(p.name)}</h4>${p.detail ? `<p class="price-note">${esc(p.detail)}</p>` : ""}<p class="amt">${esc(p.price)}</p></li>`).join("")}</ul></div>`).join("");
+  $("#price-terms").innerHTML = S.priceTerms.map(term => `<li>${esc(term)}</li>`).join("");
   $("#faqs").innerHTML = S.faq.filter(f => keep(f.a)).map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
   const det = [["Area layanan", S.info.area], ["Jam layanan", S.info.hours], ["Alamat", S.info.address]].filter(d => keep(d[1]));
   $("#det").innerHTML = det.map(d => `<div><dt>${d[0]}</dt><dd>${esc(d[1])}</dd></div>`).join("");
