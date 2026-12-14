@@ -42,7 +42,7 @@ h3{font-size:1.2rem}
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
 .brand img{width:44px;height:44px;object-fit:contain}
 .brand b{display:block;font:600 1.4rem/1 var(--font-display)}
-.brand small{display:none;font-size:.72rem;color:var(--ink-soft)}
+.brand small{display:block;font:500 .72rem/1.2 var(--font-body);color:var(--ink-soft)}
 .pills{display:flex;gap:.4rem}
 .pill{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 .9rem;border:1.5px solid var(--rose-light);border-radius:99px;font-size:.85rem;font-weight:500;text-decoration:none;transition:background .2s}
 .pill:hover{background:var(--blush)}

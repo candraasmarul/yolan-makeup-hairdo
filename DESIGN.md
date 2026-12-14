@@ -1,4 +1,4 @@
-# Arah desain: Yolan Make Up & Hairdo
+# Arah desain: Yolan Make up & Hairdo
 Dasar: logo (rose gold + cokelat tua, serif tinggi-kontras) dan foto (marun, gading, emas, perak glitter, melati).
 Gaya (ui-ux-pro-max): Soft UI Evolution, mode terang, spasi lega, gerak halus. Font: Playfair Display + Inter.
 Palet disesuaikan dari rekomendasi pink-lavender ke warna logo dan foto Yolan; semuanya ada di assets/css/tokens.css.

@@ -4,7 +4,7 @@
 window.SITE = {
   settings: {
     hidePlaceholders: true, // true = sembunyikan semua baris/bagian yang masih berisi [PLACEHOLDER]
-    waMessage: "Halo Kak Yolan, saya melihat website Yolan Make Up & Hairdo dan ingin menanyakan layanan serta jadwal yang tersedia. Terima kasih."
+    waMessage: "boleh di bantu isi data dulu ya dear ,\n\nnama : adelia tegar\nlokasi : ragunan jakarta selatan\njam selesai hairdo /makeup: \ntanggal acara : 15 desember 26\n*untuk PL aku lg ada promo desember dear all event 250k"
   },
   contact: {
     wa: "628118732333", waShow: "+62 811-8732-333",
@@ -21,7 +21,7 @@ window.SITE = {
       "Ceritakan gayamu, saya siap menemani hari spesialmu."
     ]
   },
-  categories: [["akad", "Akad"], ["resepsi", "Resepsi"], ["wisuda", "Wisuda"], ["party", "Party"], ["makeup", "Makeup"], ["hairdo", "Hairdo"]],
+  categories: [["akad", "Akad"], ["resepsi", "Resepsi"], ["wisuda", "Wisuda"], ["party", "Party"], ["hairdo", "Hairdo"]],
   services: [
     { title: "Makeup Akad", cat: "akad", photo: "akad-1", text: "Riasan pengantin untuk akad: lembut, rapi, dan serasi dengan busana adat atau kebaya." },
     { title: "Makeup Resepsi", cat: "resepsi", photo: "resepsi-2", text: "Riasan resepsi dengan karakter lebih tegas, untuk tampilan berhijab maupun dengan siger dan mahkota." },
@@ -34,7 +34,7 @@ window.SITE = {
     { src: "resepsi-1", cat: "resepsi", alt: "Pengantin berhijab ungu tua bermanik-manik dengan pipi merona, berpose tangan di pipi" },
     { src: "resepsi-2", cat: "resepsi", alt: "Pengantin berhijab putih gading dengan mahkota emas dan lipstik merah tua di depan latar glitter perak" },
     { src: "resepsi-3", cat: "resepsi", alt: "Pengantin berhijab dan kerudung renda abu-abu keperakan dengan riasan natural" },
-    { src: "foto3-640.jpg", big: "foto3-1200.jpg", cat: "makeup", alt: "Riasan pengantin dengan kebaya putih, veil, sanggul samping, dan lipstik warna peach" },
+    { src: "foto3-640.jpg", big: "foto3-1200.jpg", cat: "akad", alt: "Riasan pengantin dengan kebaya putih, veil, sanggul samping, dan lipstik warna peach" },
     { src: "wisuda-1", cat: "wisuda", alt: "Riasan wisuda dengan hijab dan kebaya merah marun, lipstik merah muda dan eyeshadow lembut" },
     { src: "party-1", cat: "party", alt: "Riasan pesta dengan eyeliner tegas dan bibir nude, busana off-shoulder warna krem" },
     { src: "hairdo-1", cat: "hairdo", alt: "Sanggul rendah rapi dengan aksesori emas, dilihat dari belakang di depan cermin rias" },

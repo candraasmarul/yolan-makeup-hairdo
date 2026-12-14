@@ -1,4 +1,4 @@
-# Yolan Make Up & Hairdo: website statis
+# Yolan Make up & Hairdo: website statis
 
 Papan informasi satu halaman: tanpa login, database, atau form. HTML + CSS + sedikit JavaScript biasa, tanpa proses build.
 Animasi GSAP/ScrollTrigger, Motion, dan smooth scroll Lenis dimuat dari CDN; konten tetap bisa dibuka bila CDN tidak tersedia.
