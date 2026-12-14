@@ -4,7 +4,7 @@
 window.SITE = {
   settings: {
     hidePlaceholders: true, // true = sembunyikan semua baris/bagian yang masih berisi [PLACEHOLDER]
-    waMessage: "boleh di bantu isi data dulu ya dear ,\n\nnama : adelia tegar\nlokasi : ragunan jakarta selatan\njam selesai hairdo /makeup: \ntanggal acara : 15 desember 26\n*untuk PL aku lg ada promo desember dear all event 250k"
+    waMessage: "FORM BOOKING MAKEUP / HAIRDO\n• Nama Klien:\n• No. WhatsApp:\n• Tanggal Acara:\n• Jam Selesai Makeup: (Wajib diisi agar bisa diatur jadwal mulainya)\n• Jenis Acara: (Contoh: Wisuda / Kondangan / Lamaran / Prewedding / Bridesmaid)\n• Layanan yang Dipilih: (Makeup Only / Hairdo Only / Makeup + Hairdo / Hijabdo)\n• Jumlah Orang:\n• Lokasi Pengerjaan: (Home Service - sertakan alamat lengkap / Datang ke Studio)\n• Instagram: (Opsional, untuk referensi & tag hasil makeup)\n\nNote: Slot dianggap terkunci setelah melakukan pembayaran DP"
   },
   contact: {
     wa: "628118732333", waShow: "+62 811-8732-333",
@@ -29,13 +29,16 @@ window.SITE = {
     { title: "Makeup Party", cat: "party", photo: "party-1", text: "Riasan untuk pesta, acara keluarga, dan momen spesial lainnya." },
     { title: "Hairdo", cat: "hairdo", photo: "hairdo2-640.jpg", text: "Tata rambut untuk acara: sanggul, updo, dan pemasangan aksesori seperti tusuk konde serta rangkaian melati." }
   ],
-  gallery: [  // src = nama file di assets/img (tanpa -640 / -1200.webp)
+  gallery: [  // src = nama file di assets/img; bisa nama dasar WebP atau nama JPG langsung
     { src: "akad-1", cat: "akad", alt: "Pengantin berbusana adat Sunda dengan siger perak dan rangkaian melati, riasan lembut berlipstik merah muda" },
     { src: "resepsi-1", cat: "resepsi", alt: "Pengantin berhijab ungu tua bermanik-manik dengan pipi merona, berpose tangan di pipi" },
     { src: "resepsi-2", cat: "resepsi", alt: "Pengantin berhijab putih gading dengan mahkota emas dan lipstik merah tua di depan latar glitter perak" },
     { src: "resepsi-3", cat: "resepsi", alt: "Pengantin berhijab dan kerudung renda abu-abu keperakan dengan riasan natural" },
     { src: "foto3-640.jpg", big: "foto3-1200.jpg", cat: "akad", alt: "Riasan pengantin dengan kebaya putih, veil, sanggul samping, dan lipstik warna peach" },
     { src: "wisuda-1", cat: "wisuda", alt: "Riasan wisuda dengan hijab dan kebaya merah marun, lipstik merah muda dan eyeshadow lembut" },
+    { src: "wisuda-2-640.jpg", big: "wisuda-2-1200.jpg", cat: "wisuda", alt: "Makeup wisuda dengan hijab krem, toga biru, dan kebaya renda warna krem" },
+    { src: "wisuda-3-640.jpg", big: "wisuda-3-1200.jpg", cat: "wisuda", alt: "Makeup wisuda dengan hijab cokelat dan busana batik, berpose di depan tirai bermotif" },
+    { src: "wisuda-4-640.jpg", big: "wisuda-4-1200.jpg", cat: "wisuda", alt: "Makeup wisuda dengan hijab krem dan busana satin warna emas" },
     { src: "party-1", cat: "party", alt: "Riasan pesta dengan eyeliner tegas dan bibir nude, busana off-shoulder warna krem" },
     { src: "hairdo-1", cat: "hairdo", alt: "Sanggul rendah rapi dengan aksesori emas, dilihat dari belakang di depan cermin rias" },
     { src: "hairdo1-640.jpg", big: "hairdo1-1200.jpg", cat: "hairdo", alt: "Tata rambut bergelombang panjang dengan kepang dan kebaya hijau toska, dilihat dari belakang" },
