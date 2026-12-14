@@ -40,9 +40,9 @@ h3{font-size:1.2rem}
 .top{background:var(--ivory);border-bottom:1px solid var(--blush-2)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.15rem .75rem;padding-block:.5rem}
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
-.brand img{width:44px;height:44px;mix-blend-mode:multiply;filter:contrast(1.3) saturate(1.3)}
-.brand b{display:block;font:600 1.4rem/1 var(--font-display)}
-.brand small{display:none;font-size:.72rem;color:var(--ink-soft)}
+.brand img{width:46px;height:46px;clip-path:inset(0 0 10%);mix-blend-mode:multiply;filter:contrast(1.8) saturate(1.1)}
+.brand b{display:block;font:600 1.4rem/1 var(--font-display);color:var(--rose)}
+.brand small{display:block;font-size:.68rem;line-height:1.2;color:var(--ink-soft)}
 .pills{display:flex;gap:.4rem}
 .pill{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 .9rem;border:1.5px solid var(--rose-light);border-radius:99px;font-size:.85rem;font-weight:500;text-decoration:none;transition:background .2s}
 .pill:hover{background:var(--blush)}
@@ -161,7 +161,6 @@ footer small{color:var(--ink-soft)}
   html{scroll-padding-top:5.5rem}
   .top{position:sticky;top:0;z-index:30}
   .top .wrap{flex-wrap:nowrap;gap:1.5rem}
-  .brand small{display:block}
   .nav{flex:1;justify-content:center;margin:0;overflow:visible}
   .hero .wrap{grid-template-columns:1.1fr .9fr;gap:4rem}
   .art{width:100%;max-width:440px;margin-right:0}
