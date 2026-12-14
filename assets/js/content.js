@@ -21,23 +21,25 @@ window.SITE = {
       "Ceritakan gayamu, saya siap menemani hari spesialmu."
     ]
   },
-  categories: [["akad", "Akad"], ["resepsi", "Resepsi"], ["wisuda", "Wisuda"], ["party", "Party"], ["hairdo", "Hairdo"]],
+  categories: [["akad", "Akad"], ["resepsi", "Resepsi"], ["wisuda", "Wisuda"], ["party", "Party"], ["makeup", "Makeup"], ["hairdo", "Hairdo"]],
   services: [
     { title: "Makeup Akad", cat: "akad", photo: "akad-1", text: "Riasan pengantin untuk akad: lembut, rapi, dan serasi dengan busana adat atau kebaya." },
     { title: "Makeup Resepsi", cat: "resepsi", photo: "resepsi-2", text: "Riasan resepsi dengan karakter lebih tegas, untuk tampilan berhijab maupun dengan siger dan mahkota." },
     { title: "Makeup Wisuda", cat: "wisuda", photo: "wisuda-1", text: "Riasan segar dan rapi untuk hari wisuda, termasuk untuk tampilan berhijab." },
     { title: "Makeup Party", cat: "party", photo: "party-1", text: "Riasan untuk pesta, acara keluarga, dan momen spesial lainnya." },
-    { title: "Hairdo", cat: "hairdo", photo: "hairdo-2", text: "Tata rambut untuk acara: sanggul, updo, dan pemasangan aksesori seperti tusuk konde serta rangkaian melati." }
+    { title: "Hairdo", cat: "hairdo", photo: "hairdo2-640.jpg", text: "Tata rambut untuk acara: sanggul, updo, dan pemasangan aksesori seperti tusuk konde serta rangkaian melati." }
   ],
   gallery: [  // src = nama file di assets/img (tanpa -640 / -1200.webp)
     { src: "akad-1", cat: "akad", alt: "Pengantin berbusana adat Sunda dengan siger perak dan rangkaian melati, riasan lembut berlipstik merah muda" },
     { src: "resepsi-1", cat: "resepsi", alt: "Pengantin berhijab ungu tua bermanik-manik dengan pipi merona, berpose tangan di pipi" },
     { src: "resepsi-2", cat: "resepsi", alt: "Pengantin berhijab putih gading dengan mahkota emas dan lipstik merah tua di depan latar glitter perak" },
     { src: "resepsi-3", cat: "resepsi", alt: "Pengantin berhijab dan kerudung renda abu-abu keperakan dengan riasan natural" },
+    { src: "foto3-640.jpg", big: "foto3-1200.jpg", cat: "makeup", alt: "Riasan pengantin dengan kebaya putih, veil, sanggul samping, dan lipstik warna peach" },
     { src: "wisuda-1", cat: "wisuda", alt: "Riasan wisuda dengan hijab dan kebaya merah marun, lipstik merah muda dan eyeshadow lembut" },
     { src: "party-1", cat: "party", alt: "Riasan pesta dengan eyeliner tegas dan bibir nude, busana off-shoulder warna krem" },
     { src: "hairdo-1", cat: "hairdo", alt: "Sanggul rendah rapi dengan aksesori emas, dilihat dari belakang di depan cermin rias" },
-    { src: "hairdo-2", cat: "hairdo", alt: "Sanggul bulat dengan rangkaian melati dan tusuk konde kupu-kupu perak, dilihat dari belakang" },
+    { src: "hairdo1-640.jpg", big: "hairdo1-1200.jpg", cat: "hairdo", alt: "Tata rambut bergelombang panjang dengan kepang dan kebaya hijau toska, dilihat dari belakang" },
+    { src: "hairdo2-640.jpg", big: "hairdo2-1200.jpg", cat: "hairdo", alt: "Sanggul klasik dengan kebaya hijau toska, dilihat dari belakang" },
     { src: "hairdo-3", cat: "hairdo", alt: "Tatanan rambut dengan mawar putih dan untaian melati panjang, riasan glowing dan buket bunga putih" }
   ],
   steps: [

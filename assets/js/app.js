@@ -6,6 +6,7 @@
   const PH = /\[[A-Z0-9][^\]]*\]/;                       // pola placeholder: [HURUF KAPITAL ...]
   const keep = (...v) => !(S.settings.hidePlaceholders && v.some(x => PH.test(x || "")));
   const ext = 'target="_blank" rel="noopener"', IMG = "assets/img/";
+  const imagePath = (name, size) => `${IMG}${/\.[a-z\d]+$/i.test(name) ? name : `${name}-${size}.webp`}`;
   const ico = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const waUrl = `https://wa.me/${C.wa}?text=${encodeURIComponent(S.settings.waMessage)}`;
   $$("[data-wa]").forEach(a => (a.href = waUrl));
@@ -29,25 +30,29 @@
     : $("#story").remove();
 
   // Layanan
-  $("#svc").innerHTML = S.services.map(s => `<li><img src="${IMG}${s.photo}-640.webp" alt="" width="88" height="110" loading="lazy" decoding="async"><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><button type="button" class="link" data-go="${s.cat}">Lihat contoh</button></div></li>`).join("");
+  $("#svc").innerHTML = S.services.map(s => `<li><img src="${imagePath(s.photo, "640")}" alt="" width="88" height="110" loading="lazy" decoding="async"><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><button type="button" class="link" data-go="${s.cat}">Lihat contoh</button></div></li>`).join("");
 
   // Galeri + filter
   const cats = [["all", "Semua"], ...S.categories];
   const igFor = c => (c === "hairdo" ? [C.igHair] : c === "all" ? [C.igMua, C.igHair] : [C.igMua]);
   $("#chips").innerHTML = cats.map(([k, l]) => `<button type="button" data-cat="${k}" aria-pressed="${k === "all"}">${l}</button>`).join("");
-  $("#gal").innerHTML = S.gallery.map((g, i) => `<li data-cat="${g.cat}"><button type="button" data-i="${i}" aria-haspopup="dialog"><img src="${IMG}${g.src}-640.webp" alt="${esc(g.alt)}" width="640" height="800" loading="lazy" decoding="async"></button></li>`).join("");
+  $("#gal").innerHTML = S.gallery.map((g, i) => `<li data-cat="${g.cat}"><button type="button" data-i="${i}" aria-haspopup="dialog"><img src="${imagePath(g.src, "640")}" alt="${esc(g.alt)}" width="640" height="800" loading="lazy" decoding="async"></button></li>`).join("");
   const filter = (c, anim) => {
     $$("#chips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === c));
     $$("#gal li").forEach(li => (li.hidden = c !== "all" && li.dataset.cat !== c));
-    if (anim) $$("#gal li:not([hidden])").forEach((li, i) => {   // foto muncul bergantian saat filter diganti
-      li.style.setProperty("--d", Math.min(i, 8) * 45 + "ms"); li.style.transition = "none"; li.classList.add("rv"); void li.offsetWidth;
-      li.style.transition = ""; li.classList.add("in"); done(li);
-    });
+    if (anim) {
+      const visible = $$("#gal li:not([hidden])");
+      if (typeof window.replayGalleryMotion === "function") window.replayGalleryMotion(visible);
+      else visible.forEach((li, i) => {   // fallback bila library animasi tidak tersedia
+        li.style.setProperty("--d", Math.min(i, 8) * 45 + "ms"); li.style.transition = "none"; li.classList.add("rv"); void li.offsetWidth;
+        li.style.transition = ""; li.classList.add("in"); done(li);
+      });
+    }
     $("#more").innerHTML = igFor(c).map(x => `<a href="${x.url}" ${ext}>${ico("ig")}Lihat karya lainnya di ${x.handle}</a>`).join("");
   };
   filter("all");
   $("#chips").onclick = e => { const b = e.target.closest("button"); if (b) filter(b.dataset.cat, true); };
-  $("#svc").onclick = e => { const b = e.target.closest("[data-go]"); if (b) { filter(b.dataset.go, true); $("#portofolio").scrollIntoView(); } };
+  $("#svc").onclick = e => { const b = e.target.closest("[data-go]"); if (b) { filter(b.dataset.go, true); window.lenis ? window.lenis.scrollTo($("#portofolio")) : $("#portofolio").scrollIntoView({ behavior: "smooth" }); } };
 
   // Cara pesan, harga, FAQ, kontak
   $("#steps").innerHTML = S.steps.filter(s => keep(s.d)).map(s => `<li><div><b>${esc(s.t)}</b><span>${esc(s.d)}</span></div></li>`).join("");
@@ -68,7 +73,7 @@
   const lb = $("#lb"), img = $("#lbimg"), cap = $("#lbcap");
   let list = [], ix = 0, opener = null, x0 = 0;
   const show = (dx = 0) => {
-    const it = list[ix]; img.src = IMG + it.big; img.alt = it.alt;
+    const it = list[ix]; img.src = imagePath(it.big || it.src, "1200"); img.alt = it.alt;
     img.style.setProperty("--dx", dx * 28 + "px"); img.classList.remove("swap"); void img.offsetWidth; img.classList.add("swap");
     cap.innerHTML = esc(it.alt) + (it.cat ? "<br>" + igFor(it.cat).map(x => `<a href="${x.url}" ${ext}>Lihat lebih banyak di ${x.handle}</a>`).join(" ") : "");
   };
@@ -81,7 +86,10 @@
   $("#gal").onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
     const vis = $$("#gal li:not([hidden]) button");
-    open(vis.map(v => ({ ...S.gallery[v.dataset.i], big: S.gallery[v.dataset.i].src + "-1200.webp" })), vis.indexOf(b), b);
+    open(vis.map(v => {
+      const item = S.gallery[v.dataset.i];
+      return { ...item, big: item.big || item.src + "-1200.webp" };
+    }), vis.indexOf(b), b);
   };
   rail.onclick = e => { const b = e.target.closest("button[data-t]"); if (b) open(T, +b.dataset.t, b); };
   $("#lbx").onclick = closeLb; $("#lbp").onclick = () => step(-1); $("#lbn").onclick = () => step(1);
@@ -98,7 +106,7 @@
     s.hidden = true; $$(`a[href="#${s.id}"]`).forEach(a => (a.hidden = true));
   });
   // Transisi saat scroll: elemen muncul halus satu per satu (dilewati bila pengunjung memilih tanpa animasi)
-  const REV = ".split>*,section:not(.hero) .wrap>h2,section:not(.hero) .wrap>.sub,.svc li,.chips,.gal li,.more,.steps li,.steps+.btn,.prices li,.rail,.rbtn,#faqs details,.ccards>*,.det,footer .wrap>:not(.fab)";
+  const REV = ".split>*,section:not(.hero) .wrap>.sub,.chips,.more,.steps+.btn,.rail,.rbtn,#faqs details,.ccards>*,.det,footer .wrap>:not(.fab)";
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add("in"); done(e.target); }
