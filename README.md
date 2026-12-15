@@ -22,19 +22,17 @@ HP tidak bisa membuka folder dari laptop begitu saja; situsnya harus "disajikan"
 - Semua teks, placeholder, daftar foto, harga, FAQ: `assets/js/content.js`
 - Warna dan font: `assets/css/tokens.css`
 - Menyembunyikan bagian yang belum diisi: di `content.js` ubah `hidePlaceholders: false` menjadi `true`. Baris dan section yang masih berisi `[PLACEHOLDER]` (harga, area, jam, FAQ tertentu) otomatis hilang, termasuk menunya.
-- Foto baru: letakkan di folder sumber, sesuaikan daftar di `tools/optimize_images.py`, jalankan `python3 tools/optimize_images.py <folder-sumber>` (butuh `pip install pillow opencv-python-headless numpy`), lalu tambahkan entrinya di `gallery` pada `content.js`.
+- Foto baru: letakkan di folder sumber, sesuaikan daftar di `tools/optimize_images.py`, jalankan `python3 tools/optimize_images.py <folder-sumber>` (butuh `pip install pillow opencv-python-headless numpy`), lalu tambahkan entrinya di `gallery` pada `content.js`. Simpan foto dalam format WebP (`nama-640.webp` dan `nama-1200.webp`) agar ringan di HP, lalu tulis nama dasarnya saja, mis. `src: "wisuda-2"`. Foto pertama di `gallery` tampil besar di desktop.
 
 ## Placeholder yang perlu diganti
 | Placeholder | Lokasi di `content.js` |
 |---|---|
-| `[AREA LAYANAN]`, `[JAM LAYANAN]`, `[ALAMAT / LOKASI]` | `info` |
-| `[CERITA SINGKAT YOLAN: ...]` | `about` |
-| `[HARGA PAKET]` (5 paket) | `prices` |
-| `[KETENTUAN PEMBAYARAN / DP]` | `steps` (langkah 4) |
-| `[AREA LAYANAN DAN KETENTUAN DATANG KE LOKASI]`, `[KETENTUAN WAKTU PEMESANAN]`, `[KETENTUAN TRIAL MAKEUP]`, `[KETENTUAN DP DAN JADWAL ULANG]` | `faq` |
-| `[DOMAIN-ANDA]` pada `og:image` | `index.html` (bagian `<head>`). Ganti dengan alamat situs setelah deploy agar preview link di WhatsApp/Instagram muncul. |
+| `[JAM LAYANAN]` | `info` |
 
-Setelah deploy, tambahkan juga `url`, `address`, `openingHours` pada schema LocalBusiness di `index.html` bila datanya sudah ada.
+Selama masih placeholder, baris ini otomatis disembunyikan (`hidePlaceholders: true`). Setelah ada datanya, tambahkan juga `openingHours` pada schema di `index.html`.
+
+## Testimoni
+Setiap testimoni punya `label` (judul singkat) dan `q` (kutipan asli dari chat, ejaan sengaja tidak diubah). Screenshot chat tetap bisa dibuka lengkap lewat tombol "Lihat chat asli".
 
 ## Transisi
 Efek ada di bagian "Transisi" pada `assets/css/style.css` (durasi dan jarak geser bisa diubah di sana). Bila HP/laptop diatur "kurangi gerakan", efek geser dan zoom diganti fade halus. Kalau transisi tidak terlihat, pastikan folder yang dibuka adalah hasil ekstrak zip terbaru: buka `assets/css/style.css` dan cari kata "Transisi".

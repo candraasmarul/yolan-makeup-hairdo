@@ -17,9 +17,9 @@
 <link rel="preload" as="image" href="assets/img/hero-640.webp" imagesrcset="assets/img/hero-640.webp 640w, assets/img/hero-1100.webp 1100w" imagesizes="(min-width:900px) 440px, 86vw" fetchpriority="high">
 <script>/* preload font hanya lewat server (http/https); dilewati saat index.html dibuka langsung dari folder */
 if(location.protocol!=="file:")for(const f of["playfair-display","inter"])document.head.insertAdjacentHTML("beforeend",'<link rel="preload" href="assets/fonts/'+f+'-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>')</script>
-<link rel="stylesheet" href="assets/css/tokens.css?v=3">
-<link rel="stylesheet" href="assets/css/style.css?v=6">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Yolan Make up & Hairdo","description":"Jasa rias wajah (makeup) dan tata rambut (hairdo) untuk akad, resepsi, wisuda, dan pesta.","url":"https://yolan-makeup-hairdo.pages.dev/","telephone":"+628118732333","sameAs":["https://www.instagram.com/yolan.mua/","https://www.instagram.com/yolan.hairdo/"]}</script>
+<link rel="stylesheet" href="assets/css/tokens.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BeautySalon","name":"Yolan Make up & Hairdo","description":"Jasa rias wajah (makeup) dan tata rambut (hairdo) untuk akad, resepsi, wisuda, dan pesta, serta sewa busana pengantin.","url":"https://yolan-makeup-hairdo.pages.dev/","image":"https://yolan-makeup-hairdo.pages.dev/assets/img/og.jpg","logo":"https://yolan-makeup-hairdo.pages.dev/assets/img/logo.webp","areaServed":"Jabodetabek","address":{"@type":"PostalAddress","streetAddress":"Jl. Lagga No. 19A, RT 007/RW 002","addressLocality":"Lenteng Agung, Jagakarsa, Jakarta Selatan","addressRegion":"DKI Jakarta","postalCode":"12610","addressCountry":"ID"},"priceRange":"Rp200.000 - Rp2.500.000","telephone":"+628118732333","sameAs":["https://www.instagram.com/yolan.mua/","https://www.instagram.com/yolan.hairdo/"]}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -60,8 +60,7 @@ if(location.protocol!=="file:")for(const f of["playfair-display","inter"])docume
   <img class="portrait" src="assets/img/yolan.webp" width="800" height="800" loading="lazy" decoding="async" alt="Yolan (kanan) menyapukan kuas ke pipi klien saat sesi makeup">
   <div>
     <h2>Tentang Yolan</h2>
-    <p>Yolan Make up &amp; Hairdo melayani riasan wajah dan tata rambut untuk akad, resepsi, wisuda, hingga pesta. Lihat hasil karyanya di portofolio, lalu ceritakan acara dan tampilan yang kamu inginkan lewat WhatsApp.</p>
-    <div id="story"></div>
+    <div id="story"><p>Yolan Make up &amp; Hairdo melayani riasan wajah dan tata rambut untuk akad, resepsi, wisuda, hingga pesta. Lihat hasil karyanya di portofolio, lalu ceritakan acara dan tampilan yang kamu inginkan lewat WhatsApp.</p></div>
   </div>
 </div></section>
 
@@ -89,15 +88,15 @@ if(location.protocol!=="file:")for(const f of["playfair-display","inter"])docume
   <h2>Paket dan harga</h2>
   <p class="sub">Daftar harga paket perorangan, combo, dan add-on busana. Tanyakan ketersediaan jadwal dan detail layanan lewat WhatsApp.</p>
   <div id="prices"></div>
-  <div class="price-conditions">
-    <h3>Ketentuan layanan dan penyewaan busana</h3>
+  <details class="price-conditions">
+    <summary>Ketentuan layanan dan penyewaan busana</summary>
     <ol class="price-terms" id="price-terms"></ol>
-  </div>
+  </details>
 </div></section>
 
 <section id="testimoni" class="tint" data-need="#rail"><div class="wrap">
   <h2>Kata klien</h2>
-  <p class="sub">Pesan asli dari klien lewat WhatsApp. Ketuk untuk memperbesar.</p>
+  <p class="sub">Kutipan asli dari chat WhatsApp klien. Ketuk gambar untuk melihat chat lengkapnya.</p>
   <ul class="rail" id="rail" tabindex="0" aria-label="Testimoni klien, geser ke samping"></ul>
   <div class="rbtn">
     <button type="button" class="rb" id="prev" aria-label="Testimoni sebelumnya"><svg class="i" aria-hidden="true"><use href="#i-l"/></svg></button>
@@ -143,11 +142,11 @@ if(location.protocol!=="file:")for(const f of["playfair-display","inter"])docume
   </div>
 </div></dialog>
 
-<script src="assets/js/content.js?v=6" defer></script>
-<script src="assets/js/app.js?v=4" defer></script>
+<script src="assets/js/content.js?v=8" defer></script>
+<script src="assets/js/app.js?v=6" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.umd.js" defer></script>
-<script src="assets/js/motion.js?v=1" defer></script>
+<script src="assets/js/motion.js?v=2" defer></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ window.SITE = {
     igMua: { url: "https://www.instagram.com/yolan.mua/", handle: "@yolan.mua" },
     igHair: { url: "https://www.instagram.com/yolan.hairdo/", handle: "@yolan.hairdo" }
   },
-  info: { area: "Jabodetabek", hours: "[JAM LAYANAN]", address: "[ALAMAT / LOKASI]" },
+  info: { area: "Jabodetabek", hours: "[JAM LAYANAN]", address: "Jl. Lagga No. 19A, RT 007/RW 002, Lenteng Agung, Jagakarsa, Jakarta Selatan 12610" },
   about: {
     tagline: "Cantik versimu sendiri.",
     paragraphs: [
@@ -23,26 +23,26 @@ window.SITE = {
   },
   categories: [["akad", "Akad"], ["resepsi", "Resepsi"], ["wisuda", "Wisuda"], ["party", "Party"], ["hairdo", "Hairdo"]],
   services: [
-    { title: "Makeup Akad", cat: "akad", photo: "akad-1", text: "Riasan pengantin untuk akad: lembut, rapi, dan serasi dengan busana adat atau kebaya." },
-    { title: "Makeup Resepsi", cat: "resepsi", photo: "resepsi-2", text: "Riasan resepsi dengan karakter lebih tegas, untuk tampilan berhijab maupun dengan siger dan mahkota." },
+    { title: "Makeup Akad", cat: "akad", photo: "foto3", text: "Riasan pengantin untuk akad: lembut, rapi, dan serasi dengan busana adat atau kebaya." },
+    { title: "Makeup Resepsi", cat: "resepsi", photo: "resepsi-1", text: "Riasan resepsi dengan karakter lebih tegas, untuk tampilan berhijab maupun dengan siger dan mahkota." },
     { title: "Makeup Wisuda", cat: "wisuda", photo: "wisuda-1", text: "Riasan segar dan rapi untuk hari wisuda, termasuk untuk tampilan berhijab." },
-    { title: "Makeup Party", cat: "party", photo: "party-1", text: "Riasan untuk pesta, acara keluarga, dan momen spesial lainnya." },
-    { title: "Hairdo", cat: "hairdo", photo: "hairdo2-640.jpg", text: "Tata rambut untuk acara: sanggul, updo, dan pemasangan aksesori seperti tusuk konde serta rangkaian melati." }
+    { title: "Makeup Party", cat: "party", photo: "party-1", text: "Riasan untuk pesta, lamaran, bridesmaid, acara keluarga, dan momen spesial lainnya." },
+    { title: "Hairdo", cat: "hairdo", photo: "hairdo2", text: "Tata rambut untuk acara: sanggul, updo, hijabdo, dan pemasangan aksesori seperti tusuk konde serta rangkaian melati." }
   ],
-  gallery: [  // src = nama file di assets/img; bisa nama dasar WebP atau nama JPG langsung
+  gallery: [  // src = nama file di assets/img; bisa nama dasar WebP atau nama JPG langsung. Foto pertama tampil besar di desktop.
+    { src: "resepsi-2", cat: "resepsi", alt: "Pengantin berhijab putih gading dengan mahkota emas dan lipstik merah tua di depan latar glitter perak" },
     { src: "akad-1", cat: "akad", alt: "Pengantin berbusana adat Sunda dengan siger perak dan rangkaian melati, riasan lembut berlipstik merah muda" },
     { src: "resepsi-1", cat: "resepsi", alt: "Pengantin berhijab ungu tua bermanik-manik dengan pipi merona, berpose tangan di pipi" },
-    { src: "resepsi-2", cat: "resepsi", alt: "Pengantin berhijab putih gading dengan mahkota emas dan lipstik merah tua di depan latar glitter perak" },
     { src: "resepsi-3", cat: "resepsi", alt: "Pengantin berhijab dan kerudung renda abu-abu keperakan dengan riasan natural" },
-    { src: "foto3-640.jpg", big: "foto3-1200.jpg", cat: "akad", alt: "Riasan pengantin dengan kebaya putih, veil, sanggul samping, dan lipstik warna peach" },
+    { src: "foto3", cat: "akad", alt: "Riasan pengantin dengan kebaya putih, veil, sanggul samping, dan lipstik warna peach" },
     { src: "wisuda-1", cat: "wisuda", alt: "Riasan wisuda dengan hijab dan kebaya merah marun, lipstik merah muda dan eyeshadow lembut" },
-    { src: "wisuda-2-640.jpg", big: "wisuda-2-1200.jpg", cat: "wisuda", alt: "Makeup wisuda dengan hijab krem, toga biru, dan kebaya renda warna krem" },
-    { src: "wisuda-3-640.jpg", big: "wisuda-3-1200.jpg", cat: "wisuda", alt: "Makeup wisuda dengan hijab cokelat dan busana batik, berpose di depan tirai bermotif" },
-    { src: "wisuda-4-640.jpg", big: "wisuda-4-1200.jpg", cat: "wisuda", alt: "Makeup wisuda dengan hijab krem dan busana satin warna emas" },
+    { src: "wisuda-2", cat: "wisuda", alt: "Makeup wisuda dengan hijab krem, toga biru, dan kebaya renda warna krem" },
+    { src: "wisuda-3", cat: "wisuda", alt: "Makeup wisuda dengan hijab cokelat dan busana batik, berpose di depan tirai bermotif" },
+    { src: "wisuda-4", cat: "wisuda", alt: "Makeup wisuda dengan hijab krem dan busana satin warna emas" },
     { src: "party-1", cat: "party", alt: "Riasan pesta dengan eyeliner tegas dan bibir nude, busana off-shoulder warna krem" },
     { src: "hairdo-1", cat: "hairdo", alt: "Sanggul rendah rapi dengan aksesori emas, dilihat dari belakang di depan cermin rias" },
-    { src: "hairdo1-640.jpg", big: "hairdo1-1200.jpg", cat: "hairdo", alt: "Tata rambut bergelombang panjang dengan kepang dan kebaya hijau toska, dilihat dari belakang" },
-    { src: "hairdo2-640.jpg", big: "hairdo2-1200.jpg", cat: "hairdo", alt: "Sanggul klasik dengan kebaya hijau toska, dilihat dari belakang" },
+    { src: "hairdo1", cat: "hairdo", alt: "Tata rambut bergelombang panjang dengan kepang dan kebaya hijau toska, dilihat dari belakang" },
+    { src: "hairdo2", cat: "hairdo", alt: "Sanggul klasik dengan kebaya hijau toska, dilihat dari belakang" },
     { src: "hairdo-3", cat: "hairdo", alt: "Tatanan rambut dengan mawar putih dan untaian melati panjang, riasan glowing dan buket bunga putih" }
   ],
   steps: [
@@ -92,13 +92,13 @@ window.SITE = {
     "Pembatalan: DP hangus dan tidak dapat dikembalikan.",
     "Biaya lokasi makeup dan hairdo di luar Depok: Rp 10.000 per km."
   ],
-  testimonials: [  // h = tinggi gambar -480.webp (untuk mencegah layout bergeser)
-    { src: "t1", h: 448, alt: "Tangkapan layar chat WhatsApp: klien berterima kasih, suka sekali dengan makeup-nya, dan merasa makin glowing" },
-    { src: "t2", h: 648, alt: "Tangkapan layar chat WhatsApp: klien memuji makeup yang bagus dan tetap awet meski perjalanan macet" },
-    { src: "t3", h: 815, alt: "Tangkapan layar chat WhatsApp: klien menyebut makeup aman, tidak crack sama sekali, dan bagus" },
-    { src: "t4", h: 614, alt: "Tangkapan layar chat WhatsApp: klien berkulit berminyak mengatakan makeup tidak crack dan tidak longsor" },
-    { src: "t5", h: 653, alt: "Tangkapan layar chat WhatsApp: klien berterima kasih dan menyebut makeup flawless serta bikin pangling" },
-    { src: "t6", h: 392, alt: "Tangkapan layar chat WhatsApp: klien memuji hasil makeup, foto, dan video yang bagus" }
+  testimonials: [  // h = tinggi gambar -480.webp; label + q = kutipan asli dari chat (ejaan sengaja dibiarkan)
+    { src: "t1", label: "Awet dan makin glowing", q: "sukaa bangett aku sama makeup nyaa… sejauh ini aman dan makin glowing", h: 448, alt: "Tangkapan layar chat WhatsApp: klien berterima kasih, suka sekali dengan makeup-nya, dan merasa makin glowing" },
+    { src: "t2", label: "Tetap rapi meski macet", q: "masihh gonggg banget walaupun di buat macet macetann di margonda", h: 648, alt: "Tangkapan layar chat WhatsApp: klien memuji makeup yang bagus dan tetap awet meski perjalanan macet" },
+    { src: "t3", label: "Tidak crack", q: "aman ga ngecrak sama sekali, bagus", h: 815, alt: "Tangkapan layar chat WhatsApp: klien menyebut makeup aman, tidak crack sama sekali, dan bagus" },
+    { src: "t4", label: "Cocok untuk kulit berminyak", q: "masih bagus bangettt, gaada crack ga longsor sama sekalii!! padahal aku oily skin", h: 614, alt: "Tangkapan layar chat WhatsApp: klien berkulit berminyak mengatakan makeup tidak crack dan tidak longsor" },
+    { src: "t5", label: "Flawless dan pangling", q: "makeupnya bener-bener flawlesss… hasilnya bikin pangling banget", h: 653, alt: "Tangkapan layar chat WhatsApp: klien berterima kasih dan menyebut makeup flawless serta bikin pangling" },
+    { src: "t6", label: "Puas dengan hasil foto", q: "jujurrr akuu syukaaa sama makeupp nyaaa, bikin pangling", h: 392, alt: "Tangkapan layar chat WhatsApp: klien memuji hasil makeup, foto, dan video yang bagus" }
   ],
   faq: [
     { q: "Bagaimana cara memesan?", a: "Kirim pesan lewat WhatsApp berisi tanggal, jam, lokasi acara, dan layanan yang kamu butuhkan. Yolan akan mengonfirmasi ketersediaan jadwal." },

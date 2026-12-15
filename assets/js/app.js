@@ -26,8 +26,8 @@
 
   // Tentang
   keep(S.about.tagline, ...S.about.paragraphs)
-    ? ($("#story").innerHTML = `<h3 class="about-tagline">${esc(S.about.tagline)}</h3>${S.about.paragraphs.map(p => `<p>${esc(p)}</p>`).join("")}`)
-    : $("#story").remove();
+    ? ($("#story").innerHTML = `<p class="about-tagline">${esc(S.about.tagline)}</p>${S.about.paragraphs.map(p => `<p>${esc(p)}</p>`).join("")}`)
+    : 0;
 
   // Layanan
   $("#svc").innerHTML = S.services.map(s => `<li><img src="${imagePath(s.photo, "640")}" alt="" width="88" height="110" loading="lazy" decoding="async"><div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><button type="button" class="link" data-go="${s.cat}">Lihat contoh</button></div></li>`).join("");
@@ -40,6 +40,7 @@
   const filter = (c, anim) => {
     $$("#chips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === c));
     $$("#gal li").forEach(li => (li.hidden = c !== "all" && li.dataset.cat !== c));
+    $("#gal").classList.toggle("all", c === "all");   // foto pertama tampil besar hanya di tampilan "Semua"
     if (anim) {
       const visible = $$("#gal li:not([hidden])");
       if (typeof window.replayGalleryMotion === "function") window.replayGalleryMotion(visible);
@@ -56,16 +57,16 @@
 
   // Cara pesan, harga, FAQ, kontak
   $("#steps").innerHTML = S.steps.filter(s => keep(s.d)).map(s => `<li><div><b>${esc(s.t)}</b><span>${esc(s.d)}</span></div></li>`).join("");
-  $("#prices").innerHTML = S.priceGroups.map((g, i) => `<div class="price-group"><h3 id="price-group-${i}">${esc(g.title)}</h3><ul class="prices" aria-labelledby="price-group-${i}">${g.items.map(p => `<li><h4>${esc(p.name)}</h4>${p.detail ? `<p class="price-note">${esc(p.detail)}</p>` : ""}<p class="amt">${esc(p.price)}</p></li>`).join("")}</ul></div>`).join("");
+  $("#prices").innerHTML = S.priceGroups.map((g, i) => `<div class="price-group"><h3 id="price-group-${i}">${esc(g.title)}</h3><ul class="prices" aria-labelledby="price-group-${i}">${g.items.map(p => `<li><div><h4>${esc(p.name)}</h4>${p.detail ? `<p class="price-note">${esc(p.detail)}</p>` : ""}</div><p class="amt">${esc(p.price).replace(/Rp /g, "Rp&nbsp;").replace(/(\d)\//g, "$1<wbr>/")}</p></li>`).join("")}</ul></div>`).join("");
   $("#price-terms").innerHTML = S.priceTerms.map(term => `<li>${esc(term)}</li>`).join("");
   $("#faqs").innerHTML = S.faq.filter(f => keep(f.a)).map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
-  const det = [["Area layanan", S.info.area], ["Jam layanan", S.info.hours], ["Alamat", S.info.address]].filter(d => keep(d[1]));
+  const det = [["Area layanan", S.info.area], ["Jam layanan", S.info.hours], ["Alamat studio", S.info.address]].filter(d => keep(d[1]));
   $("#det").innerHTML = det.map(d => `<div><dt>${d[0]}</dt><dd>${esc(d[1])}</dd></div>`).join("");
   $("#det").hidden = !det.length;
 
   // Testimoni (tangkapan layar) + tombol geser
   const T = S.testimonials.map(t => ({ ...t, big: t.src + "-1000.webp" }));
-  $("#rail").innerHTML = T.map((t, i) => `<li><button type="button" data-t="${i}" aria-haspopup="dialog"><img src="${IMG}${t.src}-480.webp" alt="${esc(t.alt)}" width="480" height="${t.h}" loading="lazy" decoding="async"></button></li>`).join("");
+  $("#rail").innerHTML = T.map((t, i) => `<li>${t.q ? `<figure class="quote"><figcaption>${esc(t.label || "")}</figcaption><blockquote>“${esc(t.q)}”</blockquote></figure>` : ""}<button type="button" data-t="${i}" aria-haspopup="dialog"><img src="${IMG}${t.src}-480.webp" alt="${esc(t.alt)}" width="480" height="${t.h}" loading="lazy" decoding="async"><span>Lihat chat asli</span></button></li>`).join("");
   const rail = $("#rail"), slide = d => rail.scrollBy({ left: d * rail.clientWidth * 0.8, behavior: "smooth" });
   $("#prev").onclick = () => slide(-1); $("#next").onclick = () => slide(1);
 
@@ -125,6 +126,8 @@
     links.forEach(a => { const s = $(a.getAttribute("href")); if (s) spy.observe(s); });
   }
   const top = $(".top");   // bayangan header saat halaman di-scroll
-  addEventListener("scroll", () => top.classList.toggle("sh", scrollY > 8), { passive: true });
+  const hero = $(".hero");   // tombol WhatsApp melayang disembunyikan selama hero (yang sudah punya tombol sendiri) terlihat
+  const onScroll = () => { top.classList.toggle("sh", scrollY > 8); document.body.classList.toggle("at-hero", scrollY < hero.offsetHeight - innerHeight * 0.4); };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
   $("#yr").textContent = new Date().getFullYear();
 })();

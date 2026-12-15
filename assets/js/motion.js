@@ -74,7 +74,7 @@
     };
 
     if (window.matchMedia("(hover: hover)").matches) {
-      document.querySelectorAll(".svc li, .gal li, .prices li").forEach(card => {
+      document.querySelectorAll(".svc li, .gal li").forEach(card => {
         card.addEventListener("mouseenter", () => gsap.to(card, { y: -5, scale: 1.012, duration: 0.22, ease: "power2.out", overwrite: "auto" }));
         card.addEventListener("mouseleave", () => gsap.to(card, { y: 0, scale: 1, duration: 0.25, ease: "power2.out", overwrite: "auto" }));
       });
@@ -95,7 +95,7 @@
     }, { amount: 0.12 });
 
     if (window.matchMedia("(hover: hover)").matches) {
-      hover(".svc li, .gal li, .prices li", card => {
+      hover(".svc li, .gal li", card => {
         const animation = animate(card, { y: -5, scale: 1.012 }, { duration: 0.22, ease: "easeOut" });
         return () => {
           animation.stop();
