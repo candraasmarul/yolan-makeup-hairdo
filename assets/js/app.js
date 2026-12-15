@@ -129,5 +129,16 @@
   const hero = $(".hero");   // tombol WhatsApp melayang disembunyikan selama hero (yang sudah punya tombol sendiri) terlihat
   const onScroll = () => { top.classList.toggle("sh", scrollY > 8); document.body.classList.toggle("at-hero", scrollY < hero.offsetHeight - innerHeight * 0.4); };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  // Scroll halus saat tautan menu (#...) diklik: Lenis 1.0 tidak menangani anchor, dan CSS smooth mati saat Lenis aktif
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]:not(.skip)'), id = a && a.getAttribute("href"), el = id && id.length > 1 && $(id);
+    if (!el) return;
+    e.preventDefault();
+    const off = (getComputedStyle(top).position === "sticky" ? top.offsetHeight : 0) + 16;
+    if (window.lenis && !calm) window.lenis.scrollTo(el, { offset: -off });
+    else scrollTo({ top: el.getBoundingClientRect().top + scrollY - off, behavior: calm ? "auto" : "smooth" });
+    history.pushState(null, "", id);
+  });
   $("#yr").textContent = new Date().getFullYear();
 })();
