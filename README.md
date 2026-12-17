@@ -1,7 +1,7 @@
 # Yolan Make up & Hairdo: website statis
 
 Papan informasi satu halaman: tanpa login, database, atau form. HTML + CSS + sedikit JavaScript biasa, tanpa proses build.
-Animasi GSAP/ScrollTrigger, Motion, dan smooth scroll Lenis dimuat dari CDN; konten tetap bisa dibuka bila CDN tidak tersedia.
+Animasi GSAP/ScrollTrigger dan smooth scroll Lenis dimuat dari CDN; konten tetap bisa dibuka bila CDN tidak tersedia. Smooth scroll Lenis hanya aktif untuk mouse/trackpad; di HP memakai scroll bawaan agar ringan.
 
 ## Menjalankan di laptop
 - Cepat: klik dua kali `index.html`.

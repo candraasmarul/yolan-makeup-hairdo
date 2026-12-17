@@ -7,13 +7,20 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reducedMotion) return;
 
-  if (window.Lenis) {
-    const lenis = new window.Lenis({ duration: 1.05, smoothWheel: true, anchors: true });
+  // Smooth scroll hanya untuk mouse/trackpad. Di HP scroll bawaan sudah halus; Lenis di sana cuma menambah kerja tiap frame.
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (window.Lenis && finePointer) {
+    const lenis = new window.Lenis({ lerp: 0.14, smoothWheel: true });  // lerp: mengikuti roda mouse dengan cepat, tidak "licin"
     window.lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(time => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
   }
+
+  // Layar kecil: jarak geser lebih pendek dan durasi lebih singkat, supaya tetap terasa ringan saat scroll cepat.
+  const small = window.matchMedia("(max-width: 640px)").matches;
+  const dist = small ? 14 : 24;
+  const dur = small ? 0.48 : 0.62;
 
   document.querySelectorAll(".hero h1, section h2").forEach(heading => {
     const label = heading.textContent.trim();
@@ -35,92 +42,47 @@
     });
     heading.replaceChildren(fragment);
 
-    gsap.fromTo(words, { autoAlpha: 0, y: 22 }, {
+    gsap.fromTo(words, { autoAlpha: 0, y: dist - 4 }, {
       autoAlpha: 1,
       y: 0,
-      duration: 0.62,
-      stagger: 0.055,
+      duration: dur,
+      stagger: small ? 0.04 : 0.055,
       ease: "power3.out",
-      scrollTrigger: { trigger: heading, start: "top 84%", once: true }
+      scrollTrigger: { trigger: heading, start: "top 88%", once: true }
     });
   });
 
+  // Kartu muncul per kelompok (batch) dengan GSAP yang sudah dimuat; tidak perlu library animasi kedua.
   const cardSelector = ".svc li, .gal li, .steps li, .prices li";
-  const useGsapCards = () => {
-    gsap.utils.toArray(cardSelector).forEach((card, index) => {
-      gsap.fromTo(card, { autoAlpha: 0, y: 24, scale: 0.97 }, {
-        autoAlpha: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.62,
-        delay: (index % 4) * 0.055,
-        ease: "power3.out",
-        scrollTrigger: { trigger: card, start: "top 91%", once: true }
-      });
-    });
+  gsap.set(cardSelector, { autoAlpha: 0, y: dist, scale: 0.97 });
+  ScrollTrigger.batch(cardSelector, {
+    start: "top 94%",
+    once: true,
+    onEnter: cards => gsap.to(cards, {
+      autoAlpha: 1, y: 0, scale: 1,
+      duration: dur, stagger: 0.06, ease: "power3.out",
+      overwrite: "auto", clearProps: "transform"
+    })
+  });
 
-    window.replayGalleryMotion = items => {
-      if (!items.length) return;
-      gsap.fromTo(items, { autoAlpha: 0, y: 18, scale: 0.97 }, {
-        autoAlpha: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.46,
-        stagger: 0.055,
-        ease: "power2.out",
-        overwrite: "auto",
-        clearProps: "opacity,visibility,transform"
-      });
-    };
-
-    if (window.matchMedia("(hover: hover)").matches) {
-      document.querySelectorAll(".svc li, .gal li").forEach(card => {
-        card.addEventListener("mouseenter", () => gsap.to(card, { y: -5, scale: 1.012, duration: 0.22, ease: "power2.out", overwrite: "auto" }));
-        card.addEventListener("mouseleave", () => gsap.to(card, { y: 0, scale: 1, duration: 0.25, ease: "power2.out", overwrite: "auto" }));
-      });
-    }
-  };
-
-  const useMotionCards = ({ animate, hover, inView }) => {
-    const revealed = new WeakSet();
-    inView(cardSelector, card => {
-      if (revealed.has(card)) return;
-      revealed.add(card);
-      const index = [...card.parentElement.children].indexOf(card);
-      animate(card, { opacity: [0, 1], y: [24, 0], scale: [0.97, 1] }, {
-        duration: 0.62,
-        delay: (index % 4) * 0.055,
-        ease: "easeOut"
-      });
-    }, { amount: 0.12 });
-
-    if (window.matchMedia("(hover: hover)").matches) {
-      hover(".svc li, .gal li", card => {
-        const animation = animate(card, { y: -5, scale: 1.012 }, { duration: 0.22, ease: "easeOut" });
-        return () => {
-          animation.stop();
-          animate(card, { y: 0, scale: 1 }, { duration: 0.25, ease: "easeOut" });
-        };
-      });
-    }
-
-    window.replayGalleryMotion = items => items.forEach((card, index) => {
-      animate(card, { opacity: [0, 1], y: [18, 0], scale: [0.97, 1] }, {
-        duration: 0.46,
-        delay: index * 0.055,
-        ease: "easeOut"
-      });
+  window.replayGalleryMotion = items => {
+    if (!items.length) return;
+    gsap.fromTo(items, { autoAlpha: 0, y: dist - 6, scale: 0.97 }, {
+      autoAlpha: 1,
+      y: 0,
+      scale: 1,
+      duration: small ? 0.36 : 0.46,
+      stagger: 0.05,
+      ease: "power2.out",
+      overwrite: "auto",
+      clearProps: "opacity,visibility,transform"
     });
   };
 
-  if (location.protocol === "file:") {
-    useGsapCards();
-  } else {
-    import("https://cdn.jsdelivr.net/npm/motion@12.23.12/+esm")
-      .then(useMotionCards)
-      .catch(error => {
-        console.warn("Motion gagal dimuat; animasi kartu memakai GSAP.", error);
-        useGsapCards();
-      });
+  if (finePointer) {
+    document.querySelectorAll(".svc li, .gal li").forEach(card => {
+      card.addEventListener("mouseenter", () => gsap.to(card, { y: -5, scale: 1.012, duration: 0.22, ease: "power2.out", overwrite: "auto" }));
+      card.addEventListener("mouseleave", () => gsap.to(card, { y: 0, scale: 1, duration: 0.25, ease: "power2.out", overwrite: "auto" }));
+    });
   }
 })();
