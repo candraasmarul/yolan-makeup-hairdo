@@ -1,21 +1,27 @@
-/* WARNA & FONT: ubah di sini saja, semua halaman ikut berubah. */
-@font-face{font-family:"Playfair Display";src:url(../fonts/playfair-display-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Inter";src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+/* WARNA & FONT: ubah di sini saja, semua halaman ikut berubah.
+   Semua warna diambil langsung dari logo: cokelat tulisan "Yolan" dan garis rose gold ilustrasi wajah. */
+@font-face{font-family:"Lustria";src:url(../fonts/lustria-latin-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Lato";src:url(../fonts/lato-latin-300.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Lato";src:url(../fonts/lato-latin-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Lato";src:url(../fonts/lato-latin-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 :root{
-  /* Font: judul serif elegan + teks sans yang mudah dibaca */
-  --font-display:"Playfair Display",Georgia,"Times New Roman",serif;
-  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  /* Warna dari logo (cokelat, rose gold) dan foto (marun, emas, perak) */
-  --ivory:#FBF6F0;      /* latar utama */
-  --blush:#F4E6DD;      /* latar section lembut */
-  --blush-2:#EBD3C7;    /* garis & teks lembut di atas marun */
-  --ink:#3A2118;        /* teks utama (cokelat tua dari logo) */
-  --ink-soft:#6A4F45;   /* teks pendukung */
-  --rose:#9A4F3A;       /* aksen: tautan, tombol garis (rose gold gelap) */
-  --rose-light:#C98B6E; /* garis dekoratif */
-  --gold:#D9B878;       /* aksen emas di atas marun */
-  --burgundy:#5E1631;   /* band gelap dan elemen utama */
-  --wa:#0F7B53; --wa-dark:#0B6444; /* tombol WhatsApp */
-  /* Bentuk */
-  --radius:20px; --maxw:1120px; --shadow:0 12px 30px -14px rgb(58 33 24/.35);
+  /* Font: Lustria = paling mirip huruf "Yolan" di logo; Lato = huruf "MAKEUP & HAIRDO" di logo */
+  --font-display:"Lustria",Georgia,"Times New Roman",serif;
+  --font-body:"Lato",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+
+  --cocoa:#2B1810;      /* latar gelap (cokelat logo, digelapkan) */
+  --cocoa-2:#3A2218;    /* garis dan panel di atas latar gelap */
+  --brown:#53301C;      /* warna tulisan "Yolan" di logo: judul dan teks utama */
+  --brown-soft:#7A5848; /* teks pendukung */
+  --rose:#CE9982;       /* rose gold garis logo */
+  --rose-hi:#F1DDCB;    /* kilau rose gold */
+  --rose-lo:#A47965;    /* rose gold gelap */
+  --rose-ink:#8F5B47;   /* rose gold yang cukup kontras untuk teks di latar terang */
+  --porcelain:#FDFAF8;  /* latar utama, putih kemerahan seperti latar logo */
+  --powder:#F6ECE6;     /* latar section lembut */
+  --line:#E9D6CB;       /* garis tipis di latar terang */
+  --gild:linear-gradient(100deg,var(--rose-lo) 0%,var(--rose-hi) 48%,var(--rose) 62%,var(--rose-lo) 100%); /* kilau rose gold */
+
+  --maxw:1160px;
+  --arch:999px 999px 18px 18px; /* bentuk lengkung cermin rias */
 }

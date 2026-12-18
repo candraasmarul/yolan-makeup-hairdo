@@ -1,7 +1,7 @@
 # Yolan Make up & Hairdo: website statis
 
 Papan informasi satu halaman: tanpa login, database, atau form. HTML + CSS + sedikit JavaScript biasa, tanpa proses build.
-Animasi GSAP/ScrollTrigger, Motion, dan smooth scroll Lenis dimuat dari CDN; konten tetap bisa dibuka bila CDN tidak tersedia.
+Tidak memakai library atau CDN apa pun; font disimpan sendiri di `assets/fonts`. Arah desain ada di `DESIGN.md`.
 
 ## Menjalankan di laptop
 - Cepat: klik dua kali `index.html`.
@@ -21,6 +21,7 @@ HP tidak bisa membuka folder dari laptop begitu saja; situsnya harus "disajikan"
 ## Mengubah isi
 - Semua teks, placeholder, daftar foto, harga, FAQ: `assets/js/content.js`
 - Warna dan font: `assets/css/tokens.css`
+- Foto di kipas hero: `heroArc` di `content.js` (urutan kiri ke kanan, foto tengah paling atas)
 - Menyembunyikan bagian yang belum diisi: di `content.js` ubah `hidePlaceholders: false` menjadi `true`. Baris dan section yang masih berisi `[PLACEHOLDER]` (harga, area, jam, FAQ tertentu) otomatis hilang, termasuk menunya.
 - Foto baru: letakkan di folder sumber, sesuaikan daftar di `tools/optimize_images.py`, jalankan `python3 tools/optimize_images.py <folder-sumber>` (butuh `pip install pillow opencv-python-headless numpy`), lalu tambahkan entrinya di `gallery` pada `content.js`. Simpan foto dalam format WebP (`nama-640.webp` dan `nama-1200.webp`) agar ringan di HP, lalu tulis nama dasarnya saja, mis. `src: "wisuda-2"`. Foto pertama di `gallery` tampil besar di desktop.
 
@@ -34,8 +35,8 @@ Selama masih placeholder, baris ini otomatis disembunyikan (`hidePlaceholders: t
 ## Testimoni
 Setiap testimoni punya `label` (judul singkat) dan `q` (kutipan asli dari chat, ejaan sengaja tidak diubah). Screenshot chat tetap bisa dibuka lengkap lewat tombol "Lihat chat asli".
 
-## Transisi
-Efek ada di bagian "Transisi" pada `assets/css/style.css` (durasi dan jarak geser bisa diubah di sana). Bila HP/laptop diatur "kurangi gerakan", efek geser dan zoom diganti fade halus. Kalau transisi tidak terlihat, pastikan folder yang dibuka adalah hasil ekstrak zip terbaru: buka `assets/css/style.css` dan cari kata "Transisi".
+## Gerak
+Satu-satunya animasi otomatis ada di hero saat halaman dibuka (`@keyframes fan` dan `rise` di `assets/css/style.css`). Bila HP/laptop diatur "kurangi gerakan", animasi diganti fade singkat; di Windows pengaturannya ada di Settings > Accessibility > Visual effects > Animation effects.
 
 ## Catatan
 - Screenshot testimoni menampilkan foto klien di dalam chat. Pastikan klien setuju sebelum dipublikasikan. Nama kontak di bagian atas chat sudah dipotong.
