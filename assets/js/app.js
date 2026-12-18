@@ -52,6 +52,7 @@
     $$("#chips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === c));
     $$("#gal li").forEach(li => (li.hidden = c !== "all" && li.dataset.cat !== c));
     $("#gal").classList.toggle("all", c === "all");   // foto pertama tampil besar hanya di tampilan "Semua"
+    if (anim) $$("#gal li:not([hidden]) [data-rv]").forEach(b => b.removeAttribute("data-rv"));   // hindari dua animasi sekaligus
     if (anim && !calm) $$("#gal li:not([hidden])").forEach((li, i) => li.animate(
       [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
       { duration: 380, delay: Math.min(i, 8) * 35, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }));
@@ -142,6 +143,60 @@
     if ($(s.dataset.need).children.length) return;
     s.hidden = true; $$(`a[href="#${s.id}"]`).forEach(a => (a.hidden = true));
   });
+
+  // Gerak saat discroll: elemen di bawah hero muncul sekali saat masuk layar (gaya di style.css, data-rv)
+  if ("IntersectionObserver" in window) {
+    const rv = (els, kind = "", step = 0.07, base = 0) => els.forEach((el, i) => {
+      if (!el) return;
+      el.dataset.rv = kind;
+      el.style.setProperty("--rv-d", (base + Math.min(i, 7) * step).toFixed(2) + "s");
+    });
+    $$("main section:not(.hero) h2").forEach(h => rv([h], "title"));
+    $$("main section:not(.hero) .sub").forEach(p => rv([p], "", 0, 0.12));
+    rv([$(".mirror")]); rv($$("#story p"), "", 0.08, 0.1); rv($$("#facts li"), "", 0.08, 0.2);
+    rv($$("#svc li"), "img", 0.09);
+    rv([$("#chips")], "", 0, 0.15);
+    const cols = getComputedStyle($("#gal")).gridTemplateColumns.split(" ").length;
+    $$("#gal button").forEach((b, i) => rv([b], "img", 0, (i % cols) * 0.09));
+    rv([$("#more")]);
+    rv($$("#steps li"), "", 0.15); rv([$(".steps-band .btn")], "", 0, 0.3);
+    rv([$(".price-card")]); $$("#prices .prices").forEach(ul => rv([...ul.children], "", 0.05, 0.15)); rv([$(".terms")]);
+    rv([$(".quote-panel")], "", 0, 0.1);
+    rv($$("#faqs details"), "", 0.06);
+    rv([$(".contact .btn"), $(".ig-row"), $("#det")], "", 0.1, 0.15);
+    rv($$(".foot img, .foot small"), "", 0.12);
+    const show = el => {
+      const d = parseFloat(el.style.getPropertyValue("--rv-d")) || 0;
+      el.classList.add("in");
+      setTimeout(() => { el.classList.remove("in"); el.removeAttribute("data-rv"); el.style.removeProperty("--rv-d"); }, (d + 1.6) * 1000);
+    };
+    // Elemen bertirai (clip-path) dianggap tak terlihat oleh IntersectionObserver, jadi yang diamati induknya
+    const watch = new Map(), io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target); watch.get(e.target).forEach(show);
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    $$("[data-rv]").forEach(el => {
+      const t = el.dataset.rv ? el.parentElement : el;
+      if (!watch.has(t)) { watch.set(t, []); io.observe(t); }
+      watch.get(t).push(el);
+    });
+  }
+
+  // Buka-tutup FAQ dan ketentuan harga: tinggi bergerak halus di semua browser (bisa dibalik di tengah jalan)
+  $$("details").forEach(d => $("summary", d).addEventListener("click", e => {
+    if (calm || !d.animate) return;
+    e.preventDefault();
+    const from = d.offsetHeight, closing = d.open && !d.closing;
+    if (d._a) d._a.cancel();
+    d.open = false; const shut = d.offsetHeight; d.open = true;
+    const to = closing ? shut : d.offsetHeight;
+    d.closing = closing; d.classList.toggle("shut", closing); d.style.overflow = "hidden";
+    const ease = "cubic-bezier(.23,1,.32,1)";
+    d._a = d.animate({ height: [from + "px", to + "px"] }, { duration: 420, easing: ease });
+    if (!closing) $$(":scope > :not(summary)", d).forEach(c => c.animate(
+      [{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 80, easing: ease, fill: "backwards" }));
+    d._a.onfinish = () => { d._a = null; d.closing = false; d.classList.remove("shut"); d.style.overflow = ""; if (closing) d.open = false; };
+  }));
 
   // Menu atas menandai bagian yang sedang dilihat
   const top = $(".top"), hero = $(".hero"), links = $$(".nav a:not([hidden])");

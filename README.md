@@ -36,7 +36,11 @@ Selama masih placeholder, baris ini otomatis disembunyikan (`hidePlaceholders: t
 Setiap testimoni punya `label` (judul singkat) dan `q` (kutipan asli dari chat, ejaan sengaja tidak diubah). Screenshot chat tetap bisa dibuka lengkap lewat tombol "Lihat chat asli".
 
 ## Gerak
-Satu-satunya animasi otomatis ada di hero saat halaman dibuka (`@keyframes fan` dan `rise` di `assets/css/style.css`). Bila HP/laptop diatur "kurangi gerakan", animasi diganti fade singkat; di Windows pengaturannya ada di Settings > Accessibility > Visual effects > Animation effects.
+- Saat dibuka: kipas foto hero mengembang, logo naik, garis di bawah "Yolan" tergambar (`@keyframes fan`, `rise`, `draw` di `assets/css/style.css`).
+- Saat discroll: judul naik dari balik garis, foto terbuka seperti tirai, teks dan baris harga muncul berurutan, lingkaran "Cara pesan" muncul lalu garisnya tergambar. Diatur oleh `data-rv` (bagian "Gerak saat discroll" di `style.css` dan di `app.js`); tiap elemen hanya bergerak sekali.
+- Saat diklik: FAQ dan ketentuan harga membuka/menutup halus, panel layanan melebar, testimoni berganti, galeri berganti kategori, lightbox membesar dari tengah.
+- Hanya memakai CSS dan JavaScript bawaan browser (tanpa library), jadi jalan di Chrome, Safari, Firefox, dan Edge, di HP maupun laptop.
+- Bila HP/laptop diatur "kurangi gerakan", semua gerak diganti fade singkat (tetap terlihat, tanpa geser/zoom). Di Windows pengaturannya ada di Settings > Accessibility > Visual effects > Animation effects; di iPhone di Settings > Accessibility > Motion > Reduce Motion.
 
 ## Catatan
 - Screenshot testimoni menampilkan foto klien di dalam chat. Pastikan klien setuju sebelum dipublikasikan. Nama kontak di bagian atas chat sudah dipotong.

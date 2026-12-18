@@ -24,4 +24,7 @@
 
   --maxw:1160px;
   --arch:999px 999px 18px 18px; /* bentuk lengkung cermin rias */
+  /* Gerak: ease-out kuat untuk elemen masuk, ease-in-out untuk yang bergeser di layar */
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-io:cubic-bezier(.77,0,.175,1);
 }
