@@ -321,15 +321,11 @@ details summary::-webkit-details-marker{display:none}
   .arc{--w:164px;--h:230px;--r:600px}
 }
 
+/* Banyak PC Windows mematikan "Animation effects", sehingga browser melapor reduced-motion. Pemilik situs ingin
+   transisi tetap terlihat di sana, jadi yang dimatikan hanya gerak besar: putaran kipas foto, zoom gambar, scroll halus. */
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .arc li{animation:fade .6s both}
-  .lockup-mark,.wordmark,.tagline,.lead,.cta,.tagline::before{animation:fade .6s both}
-  .svc li,.svc img,.svc-body,.gal img,.quote-text,.nav a::after,.chips button::after{transition-duration:.01s!important;transition-delay:0s!important}
-  .quote-text.out{transform:none;filter:none}
-  :root [data-rv],:root [data-rv] img,.mirror[data-rv] img,.mirror[data-rv]::before,.steps li[data-rv]::before,.steps li[data-rv]::after{transform:none!important;clip-path:none!important}
-  :root [data-rv]{transition:opacity .45s ease var(--rv-d,0s)!important}
-  .btn:active,.nav a:active{transform:none}
-  #lb[open],#lb[open]::backdrop,#lbimg.swap{animation-name:fade}
-  #lb.out{animation-name:fadeout}
+  .arc li{animation:fade .9s var(--d,0s) both}
+  :root [data-rv] img,.svc img,.gal img{transform:none!important}
+  .quote-text.out{filter:none}
 }

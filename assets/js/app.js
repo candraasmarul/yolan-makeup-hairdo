@@ -53,7 +53,7 @@
     $$("#gal li").forEach(li => (li.hidden = c !== "all" && li.dataset.cat !== c));
     $("#gal").classList.toggle("all", c === "all");   // foto pertama tampil besar hanya di tampilan "Semua"
     if (anim) $$("#gal li:not([hidden]) [data-rv]").forEach(b => b.removeAttribute("data-rv"));   // hindari dua animasi sekaligus
-    if (anim && !calm) $$("#gal li:not([hidden])").forEach((li, i) => li.animate(
+    if (anim) $$("#gal li:not([hidden])").forEach((li, i) => li.animate(
       [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
       { duration: 380, delay: Math.min(i, 8) * 35, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }));
     $("#more").innerHTML = igFor(c).map(x => `<a href="${x.url}" ${ext}>${ico("ig")}Lihat karya lainnya di ${x.handle}</a>`).join("");
@@ -96,7 +96,6 @@
     };
     const go = i => {
       qi = (i + T.length) % T.length;
-      if (calm) return paint();
       qText.classList.add("out"); setTimeout(() => { paint(); qText.classList.remove("out"); }, 300);
     };
     paint();
@@ -184,7 +183,7 @@
 
   // Buka-tutup FAQ dan ketentuan harga: tinggi bergerak halus di semua browser (bisa dibalik di tengah jalan)
   $$("details").forEach(d => $("summary", d).addEventListener("click", e => {
-    if (calm || !d.animate) return;
+    if (!d.animate) return;
     e.preventDefault();
     const from = d.offsetHeight, closing = d.open && !d.closing;
     if (d._a) d._a.cancel();
