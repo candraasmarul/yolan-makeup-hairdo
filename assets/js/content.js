@@ -21,6 +21,7 @@ window.SITE = {
       "Ceritakan gayamu, saya siap menemani hari spesialmu."
     ]
   },
+  heroArc: ["resepsi-1", "wisuda-1", "resepsi-2", "akad-1", "foto3", "hairdo-3", "party-1"],  // foto di lengkung hero (urutan kiri ke kanan, tengah = paling atas)
   categories: [["akad", "Akad"], ["resepsi", "Resepsi"], ["wisuda", "Wisuda"], ["party", "Party"], ["hairdo", "Hairdo"]],
   services: [
     { title: "Makeup Akad", cat: "akad", photo: "foto3", text: "Riasan pengantin untuk akad: lembut, rapi, dan serasi dengan busana adat atau kebaya." },
