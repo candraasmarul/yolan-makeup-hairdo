@@ -16,7 +16,7 @@ window.SITE = {
     tagline: "Cantik versimu sendiri.",
     paragraphs: [
       "Halo, saya Yolan, makeup artist dan hairdo artist profesional bersertifikat.",
-      "Saya menekuni dunia rias sejak 2023 dan mendapat sertifikasi dari @Frillakamila_wedding. Sejak itu saya sudah merias klien di berbagai acara.",
+      "Saya menekuni dunia rias sejak 2023 dan mendapat sertifikasi dari @frillakamila_wedding. Sejak itu saya sudah merias klien di berbagai acara.",
       "Dari situ saya belajar bahwa setiap orang punya karakter wajah dan gaya sendiri. Karena itu saya selalu mulai dengan ngobrol soal acara dan tampilan yang kamu inginkan, lalu menyesuaikan riasan dan tatanan rambut dengan wajah dan busanamu. Kamu tetap terlihat seperti dirimu sendiri, hanya lebih segar.",
       "Ceritakan gayamu, saya siap menemani hari spesialmu."
     ]
@@ -49,14 +49,14 @@ window.SITE = {
   steps: [
     { t: "Pilih layanan", d: "Lihat portofolio dan tentukan layanan yang kamu butuhkan: makeup, hairdo, atau keduanya." },
     { t: "Kirim pesan lewat WhatsApp", d: "Sebutkan tanggal, jam, dan lokasi acara, jenis layanan, serta foto referensi bila ada." },
-    { t: "Cek jadwal dan fitting busana", d: "Yolan mengonfirmasi ketersediaan jadwal. Fitting atau survei busana bisa dilakukan sebelum DP, maksimal mencoba 2 busana." },
-    { t: "DP dan pelunasan", d: "Booking tetap setelah DP 30% dari total tagihan, maksimal 2 × 24 jam setelah fitting. Pelunasan paling lambat H-7 acara." }
+    { t: "Cek jadwal", d: "Yolan mengonfirmasi ketersediaan jadwal. Bila menyewa busana, fitting atau survei busana bisa dilakukan sebelum DP, maksimal mencoba 2 busana." },
+    { t: "DP dan pelunasan", d: "Booking tetap setelah DP 30% dari total tagihan. Untuk sewa busana, DP maksimal 2 × 24 jam setelah fitting. Pelunasan paling lambat H-7 acara." }
   ],
   priceGroups: [
     {
       title: "Paket Perorangan",
       items: [
-        { name: "Makeup Reguler", detail: "Wisuda, engagement, atau among tamu", price: "Rp 300.000" },
+        { name: "Makeup Reguler", detail: "Wisuda, lamaran, atau among tamu", price: "Rp 300.000" },
         { name: "Makeup Bride", detail: "Makeup saja", price: "Rp 600.000" },
         { name: "Hairdo", detail: "Tanpa prosesi adat, tanpa melati", price: "Rp 250.000 / Rp 300.000" }
       ]
@@ -99,11 +99,11 @@ window.SITE = {
     { src: "t3", label: "Tidak crack", q: "aman ga ngecrak sama sekali, bagus", h: 815, alt: "Tangkapan layar chat WhatsApp: klien menyebut makeup aman, tidak crack sama sekali, dan bagus" },
     { src: "t4", label: "Cocok untuk kulit berminyak", q: "masih bagus bangettt, gaada crack ga longsor sama sekalii!! padahal aku oily skin", h: 614, alt: "Tangkapan layar chat WhatsApp: klien berkulit berminyak mengatakan makeup tidak crack dan tidak longsor" },
     { src: "t5", label: "Flawless dan pangling", q: "makeupnya bener-bener flawlesss… hasilnya bikin pangling banget", h: 653, alt: "Tangkapan layar chat WhatsApp: klien berterima kasih dan menyebut makeup flawless serta bikin pangling" },
-    { src: "t6", label: "Puas dengan hasil foto", q: "jujurrr akuu syukaaa sama makeupp nyaaa, bikin pangling", h: 392, alt: "Tangkapan layar chat WhatsApp: klien memuji hasil makeup, foto, dan video yang bagus" }
+    { src: "t6", label: "Puas dengan hasil foto", q: "jujurrr akuu syukaaa sama makeupp nyaaa bikin pangling… lebih suka lagi hasill foto dan vidio nya", h: 392, alt: "Tangkapan layar chat WhatsApp: klien memuji hasil makeup, foto, dan video yang bagus" }
   ],
   faq: [
     { q: "Bagaimana cara memesan?", a: "Kirim pesan lewat WhatsApp berisi tanggal, jam, lokasi acara, dan layanan yang kamu butuhkan. Yolan akan mengonfirmasi ketersediaan jadwal." },
-    { q: "Bisa makeup untuk tampilan berhijab?", a: "Contoh tampilan berhijab ada di portofolio kategori Akad, Resepsi, dan Wisuda. Ceritakan kebutuhanmu lewat WhatsApp." },
+    { q: "Bisa makeup untuk tampilan berhijab?", a: "Bisa. Contoh tampilan berhijab ada di portofolio kategori Akad, Resepsi, dan Wisuda. Ceritakan kebutuhanmu lewat WhatsApp." },
     { q: "Di mana saja area layanannya?", a: "Area layanan makeup dan hairdo adalah Jabodetabek. Untuk lokasi di luar Depok, biaya perjalanan Rp 10.000 per km. Penyewaan busana ke luar Jakarta dikenakan tambahan biaya pengiriman." },
     { q: "Bagaimana ketentuan DP dan pelunasan?", a: "Booking tetap dengan DP 30% dari total tagihan, maksimal 2 × 24 jam setelah fitting. Pelunasan paling lambat H-7 acara. Jika batal, DP hangus dan tidak dapat dikembalikan." },
     { q: "Bagaimana ketentuan sewa dan pengembalian busana?", a: "Fitting sebelum DP boleh, maksimal mencoba 2 busana. Masa sewa total 3 hari dan busana dikembalikan maksimal H+1 acara. Deposit Rp 300.000 dikembalikan setelah busana lengkap, baik, dan tepat waktu; proses refund maksimal H+2." },

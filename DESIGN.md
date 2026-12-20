@@ -1,4 +1,4 @@
-# Arah desain: Yolan Make up & Hairdo
+# Arah desain: Yolan Makeup & Hairdo
 Dasar: logo Yolan. Garis wajah dan sisir berwarna rose gold, wordmark "Yolan" serif cokelat tua, garis tipis, lalu "MAKEUP & HAIRDO" huruf kapital berjarak lebar.
 
 - Huruf: Lustria (judul dan wordmark, paling mirip huruf "Yolan" di logo) + Lato (teks, sama dengan "MAKEUP & HAIRDO" di logo). Keduanya disimpan sendiri di `assets/fonts` (lisensi OFL).
