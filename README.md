@@ -1,4 +1,4 @@
-# Yolan Make up & Hairdo: website statis
+# Yolan Makeup & Hairdo: website statis
 
 Papan informasi satu halaman: tanpa login, database, atau form. HTML + CSS + sedikit JavaScript biasa, tanpa proses build.
 Tidak memakai library atau CDN apa pun; font disimpan sendiri di `assets/fonts`. Arah desain ada di `DESIGN.md`.

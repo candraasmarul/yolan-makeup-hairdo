@@ -213,6 +213,7 @@
     const past = scrollY > hero.offsetHeight - top.offsetHeight;
     top.classList.toggle("solid", past); top.classList.toggle("on-dark", !past);
     document.body.classList.toggle("at-hero", scrollY < hero.offsetHeight - innerHeight * 0.4);
+    if (scrollY < hero.offsetHeight * 0.5 && Date.now() > spyLock) setCurrent("");   // kembali ke atas: tidak ada menu yang ditandai
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 

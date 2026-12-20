@@ -1,4 +1,4 @@
-/* Yolan Make up & Hairdo: tata letak dan komponen (warna & font ada di tokens.css)
+/* Yolan Makeup & Hairdo: tata letak dan komponen (warna & font ada di tokens.css)
    Arah desain: mengikuti logo. Cokelat tulisan "Yolan" + garis rose gold ilustrasi wajah.
    Ciri khas: deretan foto melengkung seperti mahkota/sisir rambut di logo, tepat di atas tulisan "Yolan". */
 *,*::before,*::after{box-sizing:border-box}
@@ -159,7 +159,7 @@ h3{font-size:1.4rem}
 
 /* Testimoni: satu kutipan besar yang berganti dengan crossfade (port dari "Quote Crossfade", 21st.dev) */
 .voices{padding-block:clamp(4rem,9vw,7rem);background:var(--powder)}
-.quote-panel{display:grid;gap:1.5rem;padding:clamp(1.5rem,4.5vw,3.25rem);background:var(--porcelain);border-radius:8px;box-shadow:0 0 0 1px var(--line)}
+.quote-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;padding:clamp(1.5rem,4.5vw,3.25rem);background:var(--porcelain);border-radius:8px;box-shadow:0 0 0 1px var(--line)}
 .quote-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
 .quote-tag{display:inline-flex;align-items:center;gap:.5rem;padding:.3rem .85rem;border:1px solid var(--rose);border-radius:99px;font-size:.88rem;color:var(--rose-ink)}
 .quote-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rose)}
@@ -172,9 +172,9 @@ h3{font-size:1.4rem}
 .quote-who i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--cocoa);color:var(--rose-hi);font:400 1.1rem var(--font-display);font-style:normal}
 .quote-who b{display:block;font-weight:700;font-size:.98rem}
 .quote-who small{display:block;color:var(--brown-soft);font-size:.88rem}
-.quote-nav{display:flex;align-items:center;gap:.6rem}
-.quote-bars{display:flex;gap:6px;margin-right:.5rem}
-.quote-bars button{width:26px;height:44px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.quote-nav{display:flex;align-items:center;gap:.6rem;min-width:0}
+.quote-bars{display:flex;gap:6px;margin-right:.5rem;min-width:0}
+.quote-bars button{width:26px;flex:0 1 26px;min-width:10px;height:44px;padding:0;border:0;background:none;cursor:pointer;position:relative}
 .quote-bars button::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--line);transition:background .3s}
 .quote-bars button[aria-current="true"]::before{background:var(--rose-ink)}
 .rb{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--rose);border-radius:50%;background:transparent;color:var(--brown);cursor:pointer;transition:background .25s}
